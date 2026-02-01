@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Radha Krishna 💙</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 45px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    z-index: 2;
+    max-width: 90%;
+  }
+
+  h1 {
+    color: #1e3c72;
+    margin-bottom: 10px;
+    font-size: 32px;
+  }
+
+  h2 {
+    color: #444;
+    margin-bottom: 30px;
+    font-weight: normal;
+  }
+
+  .symbol {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  button {
+    font-size: 18px;
+    padding: 12px 32px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+    color: #4a2c00;
+    margin-right: 20px;
+    font-weight: bold;
+  }
+
+  #no {
+    background: #ddd;
+    position: absolute;
+  }
+
+  /* Floating petals */
+  .petal {
+    position: absolute;
+    font-size: 22px;
+    animation: float 7s linear infinite;
+    opacity: 0.9;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(100vh) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-10vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <div class="symbol">🦚🌸🎶</div>
+  <h1>Harshu 💖</h1>
+  <h2>
+    With Radha–Krishna’s blessings,<br>
+    will you be my Valentine?
+  </h2>
+
+  <button id="yes" onclick="yesClicked()">Yes 🌸</button>
+  <button id="no">No 😌</button>
+</div>
+
+<script>
+  // No button escape
+  const noBtn = document.getElementById("no");
+
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+
+  // Yes clicked
+  function yesClicked() {
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        background:linear-gradient(135deg,#1e3c72,#2a5298);
+        font-family:Segoe UI, Arial;
+        text-align:center;
+        color:#fff;
+        padding:20px;
+      ">
+        <h1>
+          🌸 Radha–Krishna bless us 🌸<br><br>
+          Yayyy Harshu 💙✨<br><br>
+          You said YES 💖🦚
+        </h1>
+      </div>
+    `;
+  }
+
+  // Floating petals generator
+  setInterval(() => {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.innerHTML = Math.random() > 0.5 ? "🌸" : "💙";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (18 + Math.random() * 20) + "px";
+    petal.style.animationDuration = (5 + Math.random() * 4) + "s";
+    document.body.appendChild(petal);
+
+    setTimeout(() => {
+      petal.remove();
+    }, 8000);
+  }, 350);
+</script>
+
+</body>
+</html>
